@@ -1,5 +1,7 @@
 # StudyForge
 
+[![CI](https://github.com/kstoup1/studyforge/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/kstoup1/studyforge/actions/workflows/ci.yml)
+
 An AI-powered spaced-repetition study tool. Upload or paste your lecture notes, get
 back auto-generated flashcards, and study them with an SM-2 scheduler (the same
 algorithm behind Anki) that tracks what you actually know and re-surfaces cards right
@@ -13,8 +15,8 @@ written to double as interview prep, not just documentation.
 
 Phases 0-5 done: auth, decks, the AI generation pipeline, SM-2 study sessions, the
 dashboard, and CSV/Anki export -- plus a **Canvas LMS integration** (connect your
-school's Canvas and turn lecture PDFs and course pages into flashcards). 111 unit
-tests (Vitest) plus 10 Playwright end-to-end tests, all passing -- against the dev server from a cold start _and_ against a real
+school's Canvas and turn lecture PDFs and course pages into flashcards). 145 unit
+tests (Vitest, ~86% line coverage of `src/lib`) plus 10 Playwright end-to-end tests, all passing -- against the dev server from a cold start _and_ against a real
 **production build** (`next build` + `next start`). That includes the full success
 path of the core feature (notes -> generated flashcards -> studied), using a local
 mock of the Anthropic API since no real key has been used yet. Remaining: deploying to
@@ -253,6 +255,7 @@ module), and each becomes its own generation job in the existing pipeline.
 
 ```bash
 npm test            # Vitest unit tests (pure logic: SM-2, streaks, time zones, chunking, export)
+npm run test:coverage  # same, plus a coverage report for src/lib (HTML in ./coverage)
 npm run test:e2e    # Playwright, against a running app on :3000 (starts `dev:webpack` if none)
 ```
 
